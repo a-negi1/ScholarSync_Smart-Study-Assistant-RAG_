@@ -1,9 +1,12 @@
 ﻿import mongoose from "mongoose";
 import { NotebookConversation, Document, DocumentChunk } from "../models/Study.models.js";
-import { groqJSON, generateEmbedding } from "../utils/index.js";
+import { groqJSON, generateEmbedding, stripThinkingBlocks } from "../utils/index.js";
 import Groq from "groq-sdk";
 
 const groqClient = new Groq({ apiKey: process.env.GROQ_API_KEY });
+
+
+const GROQ_MODEL_CHAT = process.env.GROQ_MODEL_CHAT ?? "openai/gpt-oss-120b";
 
 function buildNotebookSystemPrompt(docTitle, docSubject, contextText) {
   return `
@@ -164,16 +167,20 @@ export const chat = async (req, res, next) => {
     }));
 
     const completion = await groqClient.chat.completions.create({
-      model:       "llama-3.3-70b-versatile",
-      temperature: 0.5,
-      max_tokens:  1024,
+      model:            GROQ_MODEL_CHAT,
+      temperature:      0.5,
+      max_tokens:       1024,
+  
+      reasoning_effort: "low",
       messages: [
         { role: "system", content: systemPrompt },
         ...historyTurns,
       ],
     });
 
-    const aiReply = completion.choices[0]?.message?.content?.trim() ??
+    
+    const rawReply = completion.choices[0]?.message?.content ?? "";
+    const aiReply  = stripThinkingBlocks(rawReply) ||
       "I'm sorry, I couldn't generate a response. Please try again.";
 
 

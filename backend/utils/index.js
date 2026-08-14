@@ -2,10 +2,18 @@ import Groq from "groq-sdk";
 
 const groqClient = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
+
+const GROQ_MODEL_JSON = process.env.GROQ_MODEL_JSON ?? "openai/gpt-oss-120b";
+
+
+export function stripThinkingBlocks(text) {
+  return text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+}
+
 export async function groqJSON({
   systemPrompt,
   userPrompt,
-  model       = "llama-3.3-70b-versatile",
+  model       = GROQ_MODEL_JSON,
   maxTokens   = 2048,
   temperature = 0.3,
 }) {
@@ -14,6 +22,8 @@ export async function groqJSON({
     temperature,
     max_tokens:      maxTokens,
     response_format: { type: "json_object" },
+   
+    reasoning_effort: "low",
     messages: [
       { role: "system", content: systemPrompt },
       { role: "user",   content: userPrompt   },
@@ -22,8 +32,8 @@ export async function groqJSON({
 
   const rawText = completion.choices[0]?.message?.content ?? "";
 
-
-  const cleaned = rawText
+  
+  const cleaned = stripThinkingBlocks(rawText)
     .replace(/```json\s*/gi, "")
     .replace(/```\s*/g, "")
     .trim();
