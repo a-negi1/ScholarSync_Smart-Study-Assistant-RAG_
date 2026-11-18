@@ -1,4 +1,6 @@
-﻿import mongoose from "mongoose";
+import mongoose from "mongoose";
+import dns from "node:dns";
+import { mongoOptions } from "./mongoOptions.js";
 
 export async function connectDB() {
   const uri = process.env.MONGODB_URI;
@@ -8,11 +10,15 @@ export async function connectDB() {
   }
 
   try {
-    const conn = await mongoose.connect(uri, {
+    const dnsServers = process.env.MONGODB_DNS_SERVERS
+      ?.split(",")
+      .map((server) => server.trim())
+      .filter(Boolean);
+    if (dnsServers?.length) {
+      dns.setServers(dnsServers);
+    }
 
-      serverSelectionTimeoutMS: 5000,
-      socketTimeoutMS: 45000,
-    });
+    const conn = await mongoose.connect(uri, mongoOptions());
 
     console.log(`✅ MongoDB connected: ${conn.connection.host}`);
   } catch (err) {
