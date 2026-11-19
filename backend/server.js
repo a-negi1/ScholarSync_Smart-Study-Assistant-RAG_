@@ -53,15 +53,15 @@ const aiLimiter = rateLimit({
   message: { error: "Too many AI generation requests. Please wait a moment." },
 });
 
+app.use("/api/quiz/generate",        aiLimiter);
+app.use("/api/flashcards/generate",  aiLimiter);
+
 app.use("/api/auth",       authRoutes);
 app.use("/api/quiz",       quizRoutes);
 app.use("/api/flashcards", flashcardRoutes);
 app.use("/api/analytics",  analyticsRoutes);
 app.use("/api/documents",  documentRoutes);
 app.use("/api/notebook",   notebookRoutes);
-
-app.use("/api/quiz/generate",        aiLimiter);
-app.use("/api/flashcards/generate",  aiLimiter);
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });
