@@ -48,6 +48,10 @@ export const generateQuiz = async (req, res, next) => {
       return res.status(400).json({ error: "difficulty must be easy | medium | hard." });
     }
 
+    const Document = mongoose.model("Document");
+    const doc = await Document.findOne({ _id: documentId, owner: req.user._id }).select("title subject").lean();
+    if (!doc) return res.status(404).json({ error: "Document not found." });
+
     const DocumentChunk = mongoose.model("DocumentChunk");
 
     let chunks = [];
@@ -113,8 +117,6 @@ export const generateQuiz = async (req, res, next) => {
       return res.status(502).json({ error: "AI returned an invalid quiz structure. Please retry." });
     }
 
-    const Document = mongoose.model("Document");
-    const doc = await Document.findById(documentId).select("title subject").lean();
 
     const quiz = await Quiz.create({
       owner: req.user._id,
@@ -158,7 +160,7 @@ export const submitAttempt = async (req, res, next) => {
       return res.status(400).json({ error: "Invalid quizId." });
     }
 
-    const quiz = await Quiz.findById(quizId).lean();
+    const quiz = await Quiz.findOne({ _id: quizId, owner: req.user._id }).lean();
     if (!quiz) return res.status(404).json({ error: "Quiz not found." });
 
     const scoredAnswers = quiz.questions.map((q) => {
