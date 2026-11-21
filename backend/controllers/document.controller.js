@@ -124,6 +124,7 @@ export const uploadDocument = async (req, res, next) => {
 
     return res.status(201).json({
       success: true,
+      _id: doc._id,
       documentId: doc._id,
       title: doc.title,
       subject: doc.subject,

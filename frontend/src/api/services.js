@@ -37,6 +37,7 @@ export const documentAPI = {
   upload: (formData) =>
     apiClient.post("/documents/upload", formData, {
       headers: { "Content-Type": "multipart/form-data" },
+      timeout: 180000,
     }).then((r) => r.data),
 
   list:   ()      => apiClient.get("/documents").then((r) => r.data),
