@@ -53,7 +53,6 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = useCallback(async (credentials) => {
-    dispatch({ type: "SET_LOADING", payload: true });
     try {
       const { user, accessToken } = await authAPI.register(credentials);
       localStorage.setItem("accessToken", accessToken);
@@ -69,7 +68,6 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(async (credentials) => {
-    dispatch({ type: "SET_LOADING", payload: true });
     try {
       const { user, accessToken } = await authAPI.login(credentials);
       localStorage.setItem("accessToken", accessToken);
@@ -86,7 +84,6 @@ export function AuthProvider({ children }) {
 
 
   const loginWithGoogle = useCallback(async (credential) => {
-    dispatch({ type: "SET_LOADING", payload: true });
     try {
       const { user, accessToken } = await authAPI.googleAuth(credential);
       localStorage.setItem("accessToken", accessToken);

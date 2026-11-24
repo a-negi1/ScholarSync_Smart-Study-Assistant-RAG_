@@ -38,7 +38,7 @@ apiClient.interceptors.response.use(
     if (
       error.response?.status === 401 &&
       !originalRequest._retry &&
-      !originalRequest.url.includes("/auth/refresh")
+      !["/auth/login", "/auth/register", "/auth/google", "/auth/logout", "/auth/refresh"].includes(originalRequest.url)
     ) {
       if (isRefreshing) {
 
@@ -57,7 +57,6 @@ apiClient.interceptors.response.use(
         const { data } = await apiClient.post("/auth/refresh");
         const newToken = data.accessToken;
         localStorage.setItem("accessToken", newToken);
-        apiClient.defaults.headers.common.Authorization = `Bearer ${newToken}`;
         processQueue(null, newToken);
         originalRequest.headers.Authorization = `Bearer ${newToken}`;
         return apiClient(originalRequest);
