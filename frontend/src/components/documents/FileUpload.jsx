@@ -121,6 +121,15 @@ export default function FileUpload({ onUploaded }) {
     <div className="space-y-4">
       {}
       <div
+        role={file ? undefined : "button"}
+        tabIndex={file ? undefined : 0}
+        aria-label={file ? undefined : "Choose a document to upload"}
+        onKeyDown={(event) => {
+          if (!file && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
