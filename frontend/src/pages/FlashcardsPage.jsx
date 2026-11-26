@@ -18,12 +18,18 @@ export default function FlashcardsPage() {
   }, [preselectedDoc, navigate]);
 
 
-  useEffect(() => {
+  const [loadError, setLoadError] = useState(false);
+
+  function refreshDueCards() {
+    setLoading(true);
+    setLoadError(false);
     flashcardAPI.getDue()
       .then((d) => setDueCards(d.cards ?? []))
-      .catch(() => {})
+      .catch(() => setLoadError(true))
       .finally(() => setLoading(false));
-  }, []);
+  }
+
+  useEffect(() => { refreshDueCards(); }, []);
 
 
   if (studying && dueCards.length > 0) {
@@ -31,14 +37,14 @@ export default function FlashcardsPage() {
       <div className="flex-1 overflow-y-auto" style={{ background: "var(--surface-1)" }}>
         <div className="px-4 pt-6 max-w-lg mx-auto">
           <button
-            onClick={() => setStudying(false)}
+            onClick={() => { setStudying(false); refreshDueCards(); }}
             className="text-sm font-medium mb-4 block transition-colors"
             style={{ color: "var(--amber)" }}
           >
             ← Back
           </button>
         </div>
-        <FlashcardArena cards={dueCards} onSessionEnd={() => setStudying(false)} />
+        <FlashcardArena cards={dueCards} onSessionEnd={() => { setStudying(false); refreshDueCards(); }} />
       </div>
     );
   }
@@ -78,6 +84,10 @@ export default function FlashcardsPage() {
             className="w-5 h-5 border-2 rounded-full animate-spin mx-auto mt-4"
             style={{ borderColor: "var(--rule-strong)", borderTopColor: "var(--amber)" }}
           />
+        ) : loadError ? (
+          <div role="alert"><p>Could not load due cards.</p>
+            <button className="btn-ghost px-4 py-2 mt-3 rounded-lg" onClick={refreshDueCards}>Try again</button>
+          </div>
         ) : dueCards.length > 0 ? (
           <>
             <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>
