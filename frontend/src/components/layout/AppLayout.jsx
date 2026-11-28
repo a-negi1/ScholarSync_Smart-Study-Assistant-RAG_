@@ -10,6 +10,12 @@ function IconNotebooks() {
   );
 }
 
+function IconCards() {
+  return <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <rect x="6" y="7" width="15" height="13" rx="2" /><path d="M3 16V6a2 2 0 012-2h12" />
+  </svg>;
+}
+
 function IconAnalytics() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
@@ -44,6 +50,7 @@ function IconMenu() {
 
 const NAV_ITEMS = [
   { to: "/dashboard", Icon: IconNotebooks, label: "My Notebooks" },
+  { to: "/flashcards", Icon: IconCards, label: "Flashcards" },
   { to: "/analytics", Icon: IconAnalytics,  label: "Analytics"    },
   { to: "/profile",   Icon: IconProfile,    label: "Profile"      },
 ];
@@ -88,6 +95,7 @@ export default function AppLayout() {
           style={{ borderBottom: "1px solid var(--rule)" }}
         >
           {}
+          <img src="/favicon.svg" alt="" width="34" height="34" />
           <div>
             <p
               className="font-semibold text-sm leading-none tracking-tight"
@@ -99,7 +107,7 @@ export default function AppLayout() {
               className="text-xs mt-0.5 font-mono"
               style={{ color: "var(--text-3)", letterSpacing: "0.04em" }}
             >
-              source synthesis
+              Study notebook
             </p>
           </div>
         </div>
@@ -214,7 +222,7 @@ export default function AppLayout() {
             className="font-semibold text-sm"
             style={{ fontFamily: "'Lora', serif", color: "var(--text-1)" }}
           >
-            Smart Study
+            ScholarSync
           </p>
 
           <div
