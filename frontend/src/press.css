@@ -1,0 +1,55 @@
+﻿.press {
+  --text-1:#202123; --text-2:#47484e; --text-3:#55565d; --surface-0:#faf9f6;
+  --rule-strong:#9e9da1; --amber:#343fc8; --red-text:#9c3129;
+  background:#f7f6f2; color:#202123; min-height:100svh; padding:0 clamp(20px,4.6vw,84px);
+  display:flex; flex-direction:column;
+}
+.press-head,.press-foot {display:flex;align-items:center;padding:20px 0}
+.press-head {border-bottom:1px solid #bcbcb6;gap:10px;font:700 27px/1 'DM Sans',Arial,sans-serif;letter-spacing:-.06em}
+.press-head img {width:33px;height:33px}
+.press-spread {flex:1;display:grid;grid-template-columns:1.16fr 1fr;align-items:center;gap:clamp(38px,8vw,145px);padding:32px 0}
+.book-stage {position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:#e7e4db;width:100%;height:clamp(450px,70vh,810px);perspective:1400px}
+.book-object {position:relative;width:min(54%,340px);aspect-ratio:.735;transform:rotate(-11deg) rotateY(-9deg);border-radius:4px 12px 12px 4px;background:repeating-linear-gradient(#f4eee1 0 2px,#bdbbb1 2px 3px);box-shadow:1px 2px 1px #898882,9px 21px 24px #29262339,22px 42px 42px #29262320;animation:book-arrive .85s cubic-bezier(.2,.76,.25,1) both}
+.book-face {position:absolute;inset:-2px 2px 8px -1px;border-radius:3px 10px 8px 2px;background:#323dcc;color:#fff9eb;display:flex;flex-direction:column;justify-content:space-between;padding:8% 7% 7% 15%;transform-origin:left center;transition:transform .65s ease-out;box-shadow:inset 1px 1px 2px #ffffff66}
+@media(hover:hover){.book-stage:hover .book-face {transform:perspective(1100px) rotateY(-12deg)}}
+@keyframes book-arrive {from {transform:translateY(14px) rotate(-7deg) rotateY(-4deg)}}
+.book-name,.book-face small {font:500 clamp(9px,1vw,14px)/1.1 Arial,sans-serif}
+.book-face strong {font:700 clamp(40px,6.4vw,97px)/.83 Arial,sans-serif;letter-spacing:-.08em}
+.book-face strong span {color:#f3ad65}
+.book-wave {width:100%;height:29%;overflow:hidden;stroke:#f1ebd9;stroke-width:1.15;fill:none}
+.book-binding {position:absolute;left:-4%;top:5%;bottom:5%;width:12%;display:flex;flex-direction:column;justify-content:space-between}
+.book-binding i {width:100%;height:2.3%;border:2px solid #3a3937;border-top-color:#aaa9a2;border-bottom-color:#1e1d1a;border-radius:60%;box-shadow:1px 2px 1px #1e203d77}
+.press-form {width:100%;max-width:405px}
+.press-form h1,.library .library-cover h1 {font:600 clamp(38px,4.6vw,82px)/1.02 'DM Sans',Arial,sans-serif;letter-spacing:-.06em;color:inherit}
+.form-intro {margin:12px 0 29px;font-size:16px}
+.press-form label {font:600 13px/1.5 'DM Sans',sans-serif;text-transform:none;letter-spacing:0}
+.press .auth-input {border-radius:4px;padding-block:13px}
+.press .btn-primary,.library .catalog-action {border-radius:4px;background:#303aba;color:white}
+.press .btn-primary:hover:not(:disabled),.library .catalog-action:hover {background:#202991}
+.press a {text-decoration:underline;text-underline-offset:3px}
+.press-foot {border-top:1px solid #bcbcb6;justify-content:space-between;font-size:12px;color:#56575b;padding:14px 0}
+.library .library-cover {align-items:center;background:#e7e4db;color:#222329;min-height:230px}
+.library .library-cover p {color:#4a4850}
+.library-cover .book-stage {position:absolute;inset:0 0 0 auto;width:36%;height:100%;background:transparent;z-index:0}
+.library-cover .book-object {width:48%;max-width:175px}
+.library-cover .book-face,.library-cover .book-binding {position:absolute}
+.library-cover .book-face strong {font-size:clamp(30px,3vw,52px)}
+.library-cover .book-face small,.library-cover .book-name {font-size:8px}
+.library .catalog-list a,.library .catalog-empty h2,.library .catalog-tools input {color:#25262a}
+.library .catalog-empty button,.library .catalog-list button {color:#313ba1}
+@media(max-width:760px){
+ .press-head{padding:15px 0;font-size:23px}.press-head img{width:29px;height:29px}
+ .press-spread{display:flex;flex-direction:column;gap:24px;padding:16px 0 32px;justify-content:center}
+ .book-stage{height:175px}.book-object{width:119px;transform:rotate(-13deg)}
+ .book-face strong{font-size:33px}.book-name,.book-face small{font-size:6px}
+ .press-form h1{font-size:38px}.form-intro{margin:7px 0 18px}
+ .library .library-cover{min-height:155px;padding-right:33%}.library-cover .book-object{width:80%}
+}
+@media(prefers-reduced-motion:reduce){.book-object{animation:none}.book-face{transition:none}.book-stage:hover .book-face{transform:none}}
+.reading-page {--surface-0:#f5f4ef;--surface-1:#fcfbf8;--surface-2:#e9e8e1;--text-1:#202125;--text-2:#3f414a;--text-3:#62616b;--amber:#343ebe;--amber-dim:#eeedfc;--rule:#d4d3ce;--rule-strong:#b3b2af;--amber-rule:#797fca}
+.reading-page .btn-primary {color:white}
+.reading-prompts {max-width:32rem;margin:clamp(35px,10vh,125px) auto 30px}
+.reading-prompts h2 {font:600 clamp(30px,3.7vw,60px)/1.03 'DM Sans',Arial,sans-serif;letter-spacing:-.055em;margin-bottom:25px}
+.reading-prompts button {display:flex;align-items:center;justify-content:space-between;border:0!important;border-top:1px solid #babac1!important;border-radius:0;background:transparent!important;padding:15px 0;font-size:14px}
+.reading-prompts button::after {content:'↗';color:#323dcc;font-size:18px}
+.reading-prompts button:hover {color:#323dcc!important}
