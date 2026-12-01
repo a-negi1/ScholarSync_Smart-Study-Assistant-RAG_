@@ -1,3 +1,4 @@
+import AuthSpread from "./AuthSpread.jsx";
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
@@ -25,17 +26,6 @@ function MailIcon() {
   );
 }
 
-function GoogleIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
-      <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4" />
-      <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853" />
-      <path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05" />
-      <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335" />
-    </svg>
-  );
-}
-
 export default function LoginForm() {
   const { login, loginWithGoogle } = useAuth();
   const navigate   = useNavigate();
@@ -50,7 +40,9 @@ export default function LoginForm() {
   const [googleLoading, setGoogleLoading] = useState(false);
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID || !window.google) return;
+    if (!GOOGLE_CLIENT_ID) return;
+    const initialize = () => {
+      if (!window.google?.accounts?.id) return;
     window.google.accounts.id.initialize({
       client_id: GOOGLE_CLIENT_ID,
       callback: handleGoogleCallback,
@@ -59,14 +51,20 @@ export default function LoginForm() {
     });
     if (googleBtnRef.current) {
       window.google.accounts.id.renderButton(googleBtnRef.current, {
-        theme: "filled_black",
+        theme: "outline",
         size: "large",
         shape: "pill",
+        text: "continue_with",
         width: googleBtnRef.current.offsetWidth || 320,
         logo_alignment: "center",
       });
     }
 
+    };
+    const script = document.getElementById("google-identity");
+    initialize();
+    script?.addEventListener("load", initialize);
+    return () => script?.removeEventListener("load", initialize);
   }, []);
 
   const handleGoogleCallback = async (response) => {
@@ -99,31 +97,11 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="auth-bg min-h-screen flex flex-col items-center justify-center p-4">
-
-      { }
-      <div className="w-full max-w-[400px] animate-fadeInScale relative z-10">
-        <div className="auth-card px-8 pt-8 pb-7">
-
-          { }
-          <div className="flex flex-col items-center mb-8">
-            <p
-              className="text-2xl font-semibold tracking-tight mb-1"
-              style={{ fontFamily: "'Lora', serif", color: "var(--text-1)" }}
-            >
-              ScholarSync
-            </p>
-            <p className="text-sm" style={{ color: "var(--text-3)" }}>
-              Sign in to continue
-            </p>
-          </div>
-
-          { }
+    <AuthSpread title="Welcome back." detail="Sign in to open your notebooks.">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
 
-            { }
             <div>
-              <label
+              <label htmlFor="login-email"
                 className="block text-xs font-semibold mb-1.5 uppercase tracking-widest font-mono"
                 style={{ color: "var(--text-3)" }}
               >
@@ -151,9 +129,8 @@ export default function LoginForm() {
               )}
             </div>
 
-            { }
             <div>
-              <label
+              <label htmlFor="login-password"
                 className="block text-xs font-semibold mb-1.5 uppercase tracking-widest font-mono"
                 style={{ color: "var(--text-3)" }}
               >
@@ -164,7 +141,7 @@ export default function LoginForm() {
                   id="login-password"
                   type={showPass ? "text" : "password"}
                   name="password"
-                  placeholder="Min. 8 characters"
+                  placeholder="Your password"
                   value={form.password}
                   onChange={handleChange}
                   autoComplete="current-password"
@@ -175,7 +152,7 @@ export default function LoginForm() {
                   onClick={() => setShowPass((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
                   style={{ color: "var(--text-3)" }}
-                  tabIndex={-1}
+                  
                   aria-label={showPass ? "Hide password" : "Show password"}
                 >
                   <EyeIcon open={showPass} />
@@ -188,7 +165,6 @@ export default function LoginForm() {
               )}
             </div>
 
-            { }
             <button
               id="login-submit"
               type="submit"
@@ -206,37 +182,7 @@ export default function LoginForm() {
             </button>
           </form>
 
-          { }
-          <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px" style={{ background: "var(--rule)" }} />
-            <span className="text-xs font-mono" style={{ color: "var(--text-3)" }}>or</span>
-            <div className="flex-1 h-px" style={{ background: "var(--rule)" }} />
-          </div>
-
-          { }
-          {GOOGLE_CLIENT_ID ? (
-            <div className="w-full overflow-hidden rounded-xl" ref={googleBtnRef} />
-          ) : (
-            <button
-              id="google-signin-btn"
-              type="button"
-              disabled={googleLoading}
-              onClick={() => alert("Set VITE_GOOGLE_CLIENT_ID in your .env file to enable Google sign-in.")}
-              className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl text-sm font-medium transition-all"
-              style={{
-                background: "var(--surface-0)",
-                border: "1px solid var(--rule-strong)",
-                color: "var(--text-2)",
-              }}
-            >
-              {googleLoading ? (
-                <span className="w-4 h-4 border-2 rounded-full animate-spin" style={{ borderColor: "var(--text-3)", borderTopColor: "transparent" }} />
-              ) : <GoogleIcon />}
-              {googleLoading ? "Signing in…" : "Continue with Google"}
-            </button>
-          )}
-
-          { }
+          {GOOGLE_CLIENT_ID && <div className="mt-4" ref={googleBtnRef} aria-busy={googleLoading} />}
           <p className="text-center text-sm mt-5" style={{ color: "var(--text-3)" }}>
             No account?{" "}
             <Link
@@ -247,15 +193,6 @@ export default function LoginForm() {
               Create one
             </Link>
           </p>
-        </div>
-
-        { }
-        <div className="watermark mt-4">
-          <span>© {new Date().getFullYear()}</span>
-          <span style={{ width: 2, height: 2, borderRadius: "50%", background: "var(--text-3)", display: "inline-block", opacity: 0.5 }} />
-          <span className="watermark-name">ADHEESH NEGI</span>
-        </div>
-      </div>
-    </div>
+    </AuthSpread>
   );
 }

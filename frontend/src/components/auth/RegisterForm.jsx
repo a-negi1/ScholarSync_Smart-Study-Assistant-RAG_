@@ -1,3 +1,4 @@
+import AuthSpread from "./AuthSpread.jsx";
 ﻿import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
@@ -86,31 +87,11 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="auth-bg min-h-screen flex flex-col items-center justify-center p-4">
-
-      {}
-      <div className="w-full max-w-[420px] animate-fadeInScale relative z-10">
-        <div className="auth-card px-8 pt-8 pb-7">
-
-          {}
-          <div className="flex flex-col items-center mb-8">
-            <p
-              className="text-2xl font-semibold tracking-tight mb-1"
-              style={{ fontFamily: "'Lora', serif", color: "var(--text-1)" }}
-            >
-              Smart Study
-            </p>
-            <p className="text-sm" style={{ color: "var(--text-3)" }}>
-              Create your account
-            </p>
-          </div>
-
-          {}
+    <AuthSpread title="Start a notebook." detail="Create your ScholarSync account.">
           <form id="register-form" onSubmit={handleSubmit} noValidate className="space-y-4">
 
-            {}
             <div>
-              <label
+              <label htmlFor="reg-name"
                 className="block text-xs font-semibold mb-1.5 uppercase tracking-widest font-mono"
                 style={{ color: "var(--text-3)" }}
               >
@@ -138,9 +119,8 @@ export default function RegisterForm() {
               )}
             </div>
 
-            {}
             <div>
-              <label
+              <label htmlFor="reg-email"
                 className="block text-xs font-semibold mb-1.5 uppercase tracking-widest font-mono"
                 style={{ color: "var(--text-3)" }}
               >
@@ -168,9 +148,8 @@ export default function RegisterForm() {
               )}
             </div>
 
-            {}
             <div>
-              <label
+              <label htmlFor="reg-password"
                 className="block text-xs font-semibold mb-1.5 uppercase tracking-widest font-mono"
                 style={{ color: "var(--text-3)" }}
               >
@@ -192,7 +171,7 @@ export default function RegisterForm() {
                   onClick={() => setShowPass((v) => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
                   style={{ color: "var(--text-3)" }}
-                  tabIndex={-1}
+                  
                   aria-label={showPass ? "Hide password" : "Show password"}
                 >
                   <EyeIcon open={showPass} />
@@ -204,7 +183,6 @@ export default function RegisterForm() {
                 </p>
               )}
 
-              {}
               {form.password.length > 0 && (
                 <div className="mt-2.5">
                   <div className="flex gap-1">
@@ -227,7 +205,6 @@ export default function RegisterForm() {
               )}
             </div>
 
-            {}
             <button
               id="register-submit"
               type="submit"
@@ -245,7 +222,6 @@ export default function RegisterForm() {
             </button>
           </form>
 
-          {}
           <p className="text-center text-sm mt-5" style={{ color: "var(--text-3)" }}>
             Already have an account?{" "}
             <Link
@@ -256,15 +232,6 @@ export default function RegisterForm() {
               Sign in
             </Link>
           </p>
-        </div>
-
-        {}
-        <div className="watermark mt-4">
-          <span>© {new Date().getFullYear()}</span>
-          <span style={{ width: 2, height: 2, borderRadius: "50%", background: "var(--text-3)", display: "inline-block", opacity: 0.5 }} />
-          <span className="watermark-name">ADHEESH NEGI</span>
-        </div>
-      </div>
-    </div>
+    </AuthSpread>
   );
 }
