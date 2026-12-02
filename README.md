@@ -17,15 +17,15 @@ ScholarSync is a **MERN-stack** (MongoDB, Express, React, Node.js) application t
 
 | Feature | Description |
 |---|---|
-| 📄 **Document Upload** | PDF, DOCX, TXT, Markdown, PNG/JPG/WEBP — up to 15 MB |
-| 🤖 **AI Quiz Generation** | 5 MCQs (Easy / Medium / Hard) generated from document chunks via Groq |
-| 📝 **Quiz Attempt Tracking** | Scored answers, per-question explanations, pass/fail at 70% |
-| 🃏 **AI Flashcard Generation** | 10 high-yield flashcard pairs generated from document content |
-| 🔁 **Spaced Repetition** | Leitner 5-box system — Easy / Medium / Hard → review intervals |
-| 💬 **Notebook RAG Chat** | Context-aware Q&A grounded in the uploaded document |
-| 📊 **Analytics Dashboard** | Daily scores, subject breakdown, study streaks, recharts visualizations |
-| 🔐 **Auth** | JWT email/password + Google OAuth (one-click) |
-| 🌙 **Dark UI** | Rich dark theme, Tailwind CSS + Framer Motion animations |
+|  **Document Upload** | PDF, DOCX, TXT, Markdown, PNG/JPG/WEBP — up to 15 MB |
+|  **AI Quiz Generation** | 5 MCQs (Easy / Medium / Hard) generated from document chunks via Groq |
+|  **Quiz Attempt Tracking** | Scored answers, per-question explanations, pass/fail at 70% |
+|  **AI Flashcard Generation** | 10 high-yield flashcard pairs generated from document content |
+|  **Spaced Repetition** | Leitner 5-box system — Easy / Medium / Hard → review intervals |
+|  **Notebook RAG Chat** | Context-aware Q&A grounded in the uploaded document |
+|  **Analytics Dashboard** | Daily scores, subject breakdown, study streaks, recharts visualizations |
+|  **Auth** | JWT email/password + Google OAuth (one-click) |
+|  **Dark UI** | Rich dark theme, Tailwind CSS + Framer Motion animations |
 
 ---
 
@@ -72,13 +72,13 @@ ScholarSync is a **MERN-stack** (MongoDB, Express, React, Node.js) application t
 
 ```mermaid
 graph TB
-    subgraph Client["🖥️ Client Browser"]
+    subgraph Client[" Client Browser"]
         FE["React 18 SPA\nVite + Tailwind CSS"]
         AuthCtx["AuthContext\nJWT Cookie State"]
         Axios["Axios Instance\nwithCredentials: true"]
     end
 
-    subgraph Backend["☁️ Backend Server (Node.js / Express)"]
+    subgraph Backend[" Backend Server (Node.js / Express)"]
         API["Express REST API\n:5000"]
         Helmet["Helmet\n(Security Headers)"]
         CORS["CORS\n(CLIENT_URL allowlist)"]
@@ -96,7 +96,7 @@ graph TB
         TextPipeline["Document Processing\nPipeline"]
     end
 
-    subgraph ExternalServices["🌐 External Services"]
+    subgraph ExternalServices[" External Services"]
         MongoDB["MongoDB Atlas\n(Vector Search + Atlas Search)"]
         Groq["Groq API\nLLaMA 3.3-70B Versatile\n(Quiz · Flashcards · Chat)"]
         HF["HuggingFace Inference\nall-MiniLM-L6-v2\n(384-dim embeddings)"]
@@ -911,3 +911,5 @@ App (BrowserRouter + AuthProvider)
 | **File Storage** | In-memory (Multer memoryStorage) | No disk I/O needed; files processed and discarded — nothing persisted server-side |
 | **Fail-Closed Embedding** | Empty `[]` on HF failure | Missing embeddings gracefully fall back to full-text search; upload never fails due to HF outage |
 | **Routing** | React Router v6 | Nested routes enable persistent `AppLayout` sidebar; `ProtectedRoute`/`PublicRoute` guards are clean and reusable |
+
+

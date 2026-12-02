@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { documentAPI, notebookAPI, quizAPI, flashcardAPI } from "../api/services.js";
@@ -78,8 +78,8 @@ function MessageBubble({ msg }) {
       <div
         className={`max-w-[75%] rounded-xl px-4 py-3 text-sm leading-relaxed ${isUser ? "rounded-tr-sm" : "rounded-tl-sm"}`}
         style={isUser ? {
-          background: "rgba(201,135,58,0.13)",
-          border: "1px solid rgba(201,135,58,0.24)",
+          background: "var(--amber-dim)",
+          border: "1px solid var(--rule-strong)",
           color: "var(--text-1)",
         } : {
           background: "var(--surface-1)",
@@ -93,7 +93,7 @@ function MessageBubble({ msg }) {
         {msg.createdAt && (
           <div
             className="text-xs mt-1.5 font-mono"
-            style={{ color: isUser ? "rgba(201,135,58,0.55)" : "var(--text-3)", fontSize: "10px" }}
+            style={{ color: isUser ? "var(--text-3)" : "var(--text-3)", fontSize: "10px" }}
           >
             {formatTime(msg.createdAt)}
           </div>
@@ -552,7 +552,7 @@ export default function NotebookPage() {
 
       {}
       <div
-        className="flex-1 flex flex-col min-w-0"
+        className="reading-page flex-1 flex flex-col min-w-0"
         style={{ background: "var(--surface-1)" }}
       >
         {}
@@ -624,17 +624,9 @@ export default function NotebookPage() {
             </div>
           ) : !conversation || conversation.messages.length === 0 ? (
 
-            <div className="flex flex-col items-center justify-center h-full text-center px-8">
-              <div className="empty-ruled w-full max-w-xs mb-6">
-                <p
-                  className="text-sm relative z-10"
-                  style={{ color: "var(--text-2)", fontFamily: "'Lora', serif" }}
-                >
-                  Ask anything about{" "}
-                  <span style={{ color: "var(--text-1)" }}>{doc?.title || "this document"}</span>.
-                </p>
-              </div>
-              <div className="space-y-2 w-full max-w-xs">
+            <div className="reading-prompts">
+              <h2>Where would you<br />like to begin?</h2>
+              <div>
                 {[
                   "Summarise the key points",
                   "What are the main concepts?",
