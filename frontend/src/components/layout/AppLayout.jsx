@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
+import BrandMark from "../BrandMark.jsx";
 
 function IconNotebooks() {
   return (
@@ -95,7 +96,7 @@ export default function AppLayout() {
           style={{ borderBottom: "1px solid var(--rule)" }}
         >
           {}
-          <img src="/favicon.svg" alt="" width="34" height="34" />
+          <BrandMark />
           <div>
             <p
               className="font-semibold text-sm leading-none tracking-tight"
@@ -219,9 +220,10 @@ export default function AppLayout() {
           </button>
 
           <p
-            className="font-semibold text-sm"
+            className="font-semibold text-sm flex items-center gap-2"
             style={{ fontFamily: "'Lora', serif", color: "var(--text-1)" }}
           >
+            <BrandMark className="brand-mark-compact" />
             ScholarSync
           </p>
 

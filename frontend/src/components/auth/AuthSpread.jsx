@@ -1,9 +1,11 @@
 ﻿import BookCover from "../BookCover.jsx";
 
+import BrandMark from "../BrandMark.jsx";
+
 export default function AuthSpread({ title, detail, children }) {
   return (
     <main className="press">
-      <header className="press-head"><img src="/favicon.svg" alt="" />ScholarSync</header>
+      <header className="press-head"><BrandMark />ScholarSync</header>
       <div className="press-spread">
         <BookCover />
         <section className="press-form journal-form">
